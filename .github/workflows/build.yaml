@@ -1,0 +1,33 @@
+name: Build Rosetta Code ZIM
+
+on:
+  workflow_dispatch:  # Only manual trigger, not on commits
+
+jobs:
+  build-zim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create output directory
+        run: mkdir -p output
+
+      - name: Run MWoffliner in Docker
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}/output:/output" \
+            ghcr.io/openzim/mwoffliner \
+            mwoffliner \
+            --mwUrl=https://rosettacode.org \
+            --adminEmail=${{ secrets.ADMIN_EMAIL }} \
+            --outputDirectory=/output \
+            --format=novid:maxi \
+            --speed=0.5
+
+      - name: Upload ZIM file as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosettacode-zim
+          path: output/*.zim
+          retention-days: 7
