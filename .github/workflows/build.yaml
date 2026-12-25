@@ -1,4 +1,4 @@
-name: Build Rosetta Code ZIM
+name: Build Encyclopedia of math ZIM
 
 on:
   workflow_dispatch:  # Only manual trigger, not on commits
@@ -21,7 +21,7 @@ jobs:
             mwoffliner --mwUrl=https://encyclopediaofmath.org/ \
             --adminEmail=archargelod@gmail.com --customZimTitle='Encyclopedia of Math' \
             --customZimDescription='Site of Encyclopedia of Math' \
-            --customZimFavicon=https://encyclopediaofmath.org/favicon.ico \
+            --customZimFavicon=https://encyclopediaofmath.org/resources/assets/images/eom_apple_touch_icon.png \
             --customZimName=encyclopediaofmath.org_en_all \
             --format=novid:maxi --getCategories \
             --mwActionApiPath=/w/api.php --outputDirectory=/output --speed=0.4 --webp\
