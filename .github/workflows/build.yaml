@@ -18,12 +18,13 @@ jobs:
           docker run --rm \
             -v "${{ github.workspace }}/output:/output" \
             ghcr.io/openzim/mwoffliner \
-            mwoffliner \
-            --mwUrl=https://rosettacode.org \
-            --adminEmail=${{ secrets.ADMIN_EMAIL }} \
-            --outputDirectory=/output \
-            --format=novid:maxi \
-            --speed=0.5
+            mwoffliner --mwUrl=https://encyclopediaofmath.org/ \
+            --adminEmail=archargelod@gmail.com --customZimTitle='Encyclopedia of Math' \
+            --customZimDescription='Site of Encyclopedia of Math' \
+            --customZimFavicon=https://encyclopediaofmath.org/favicon.ico \
+            --customZimName=encyclopediaofmath.org_en_all \
+            --format=novid:maxi --getCategories \
+            --mwActionApiPath=/api.php --outputDirectory=/output --speed=0.4 --webp\
 
       - name: Upload ZIM file as artifact
         uses: actions/upload-artifact@v4
